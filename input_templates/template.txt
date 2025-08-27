@@ -1,0 +1,18 @@
+[Describe your process, system, or organizational structure here using plain text.]
+
+Example for a simple process:
+1. User submits a request form.
+2. System validates the form data.
+3. If data is valid, the request is sent for approval.
+4. If data is invalid, an error message is shown to the user.
+5. Approver reviews the request.
+6. If approved, the system processes the request.
+7. If rejected, user is notified.
+8. End of process.
+
+Example for an org chart:
+The company is led by the CEO.
+Reporting to the CEO are the CTO, CFO, and COO.
+The CTO manages the Engineering Team Lead and the QA Team Lead.
+The Engineering Team Lead supervises three Software Engineers.
+The CFO has two Accountants.

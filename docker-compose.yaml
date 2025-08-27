@@ -1,0 +1,39 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama_service
+    ports:
+      - "11434:11434" # Expose Ollama port to host (optional, but useful for direct interaction/debugging)
+    volumes:
+      - ollama_data:/root/.ollama # Persist Ollama models
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "ollama", "list"] # Simple check if ollama responds
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s # Give Ollama time to start, especially if downloading on first run
+
+  diagram_app:
+    build:
+      context: . # Use the current directory (diagram_generator_app/) as build context
+      dockerfile: Dockerfile # Specify the Dockerfile name
+    container_name: diagram_app_service
+    ports:
+      - "5001:5000" # Map host port 5001 to container port 5000
+    environment:
+      - OLLAMA_HOST=http://ollama:11434 # App connects to ollama service by its name
+      - FLASK_DEBUG=0 # Run Flask in production mode (recommended)
+      # FLASK_APP and FLASK_RUN_HOST are already set in Dockerfile, but can be overridden here
+    depends_on:
+      ollama: # Wait for ollama service
+        condition: service_healthy # Wait until ollama healthcheck passes
+    restart: unless-stopped
+    #volumes:
+      # If you want live code reloading during development (not for "production" deploy):
+      # - ./app:/usr/src/app # Mount local app code into container
+      # Be cautious with this, as it might require FLASK_DEBUG=1 and dev server that watches changes. pass
+
+volumes:
+  ollama_data: # Named volume to store Ollama models

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to Draw.io Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Diagram Generator Assistant</h1>
+        <p>Transform text, Office files, or structured CQQCOQP data into .drawio diagrams.</p>
+        <p><strong>Note:</strong> Requires Ollama (e.g., Llama 3 model) to be running locally.</p>
+
+        <form id="diagramForm" enctype="multipart/form-data">
+            <div class="input-mode-selector">
+                <label><input type="radio" name="input_mode" value="file" checked> File Upload (.txt, .docx, .xlsx)</label>
+                <label><input type="radio" name="input_mode" value="text_area"> Plain Text Input</label>
+                <label><input type="radio" name="input_mode" value="form"> CQQCOQP Form</label>
+            </div>
+
+            <div id="file_input_section" class="input-section">
+                <label for="file_input">Upload File:</label>
+                <input type="file" id="file_input" name="file_input" accept=".txt,.docx,.xlsx">
+                <small>Supported formats: .txt, .docx, .xlsx</small>
+            </div>
+
+            <div id="text_area_section" class="input-section" style="display:none;">
+                <label for="text_area_input">Paste or Type Text:</label>
+                <textarea id="text_area_input" name="text_area_input" rows="10" placeholder="Enter your unstructured text here..."></textarea>
+            </div>
+
+            <div id="cqqcoqp_form_section" class="input-section" style="display:none;">
+                <h3>CQQCOQP Form</h3>
+                <div class="form-grid">
+                    <div><label for="cqq_who">Who?</label><input type="text" id="cqq_who" name="cqq_who" placeholder="Person, team, role"></div>
+                    <div><label for="cqq_what">What?</label><input type="text" id="cqq_what" name="cqq_what" placeholder="Action, task, process step"></div>
+                    <div><label for="cqq_where">Where?</label><input type="text" id="cqq_where" name="cqq_where" placeholder="Location, system"></div>
+                    <div><label for="cqq_when">When?</label><input type="text" id="cqq_when" name="cqq_when" placeholder="Timing, condition, sequence"></div>
+                    <div><label for="cqq_how">How?</label><input type="text" id="cqq_how" name="cqq_how" placeholder="Method, means (manual, tool)"></div>
+                    <div><label for="cqq_how_much">How much?</label><input type="text" id="cqq_how_much" name="cqq_how_much" placeholder="Quantity, cost, frequency, duration"></div>
+                    <div><label for="cqq_why">Why?</label><input type="text" id="cqq_why" name="cqq_why" placeholder="Reason, justification"></div>
+                </div>
+            </div>
+            
+            <div class="diagram-type-selector">
+                <label for="diagram_type_select">Desired Diagram Type (Optional):</label>
+                <select id="diagram_type_select" name="diagram_type_select">
+                    <option value="auto_detect">Auto-Detect (Recommended)</option>
+                    {% for dtype in supported_diagram_types %}
+                    <option value="{{ dtype }}">{{ dtype }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit" id="generateBtn">Generate Diagram</button>
+        </form>
+
+        <div id="loadingIndicator" style="display:none;">
+            <div class="spinner"></div>
+            <p>Generating diagram... This may take a moment, especially the first time or with large inputs.</p>
+        </div>
+        <div id="errorMessage" class="error-message" style="display:none;"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
